@@ -16,6 +16,8 @@ const noHistoryMessage = document.getElementById('no-history-message');
 
 let currentScreenshotUrl = null;
 let currentDescription = null;
+let currentSandboxHTML = null; // To store the sandbox state
+let currentId = null; // To track if the current response is from history
 let isResultOpen = false;
 
 const STORAGE_KEY = 'ai-agent-history';
@@ -40,8 +42,11 @@ aiButton.addEventListener('click', async () => {
     isResultOpen = false;
     currentScreenshotUrl = null;
     currentDescription = null;
+    currentSandboxHTML = null;
+    currentId = null; // Reset for new generation
 
     try {
+        currentSandboxHTML = sandbox.innerHTML; // Capture the sandbox HTML
         const canvas = await window.html2canvas(sandbox);
         currentScreenshotUrl = canvas.toDataURL('image/png');
         
@@ -75,11 +80,13 @@ aiButton.addEventListener('click', async () => {
 function hideResultContainer() {
     if (!isResultOpen) return;
 
-    if (currentScreenshotUrl && currentDescription) {
+    // Only save if it's a new response (currentId is null)
+    if (currentScreenshotUrl && currentDescription && currentSandboxHTML && !currentId) {
         saveResponseToHistory({
             id: Date.now(),
             screenshot: currentScreenshotUrl,
-            description: currentDescription
+            description: currentDescription,
+            html: currentSandboxHTML
         });
     }
 
@@ -87,6 +94,8 @@ function hideResultContainer() {
     isResultOpen = false;
     currentScreenshotUrl = null;
     currentDescription = null;
+    currentSandboxHTML = null;
+    currentId = null; // Always reset when closing
 }
 
 // Close result container when clicking outside of it
@@ -166,16 +175,22 @@ function renderHistoryList() {
                 document.querySelectorAll('.history-item.selected').forEach(el => el.classList.remove('selected'));
                 li.classList.add('selected');
 
+                // Restore the sandbox to its previous state
+                sandbox.innerHTML = item.html;
+
                 // Display the selected response in the main result container
                 screenshotSnippet.src = item.screenshot;
-                imageDescription.textContent = item.description;
                 imageDescription.classList.remove('loading');
-                imageDescription.innerHTML = item.description;
+                imageDescription.textContent = item.description;
 
                 resultContainer.classList.remove('hidden');
+
+                // Set current state from the selected history item
                 isResultOpen = true;
+                currentId = item.id;
                 currentScreenshotUrl = item.screenshot;
                 currentDescription = item.description;
+                currentSandboxHTML = item.html;
 
                 closeHistoryModal();
             });
