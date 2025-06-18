@@ -143,6 +143,33 @@ body, html {
   }
 }
 
+#analyze-files-button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#analyze-files-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+#analyze-files-button:active {
+    transform: translateY(0);
+}
+
 /* History Modal Styles */
 .modal-open {
     overflow: hidden; /* Prevent background scroll when modal is open */

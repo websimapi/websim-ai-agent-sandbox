@@ -14,6 +14,7 @@ const historyCloseButton = document.getElementById('history-close-button');
 const historySearch = document.getElementById('history-search');
 const historyList = document.getElementById('history-list');
 const noHistoryMessage = document.getElementById('no-history-message');
+const analyzeFilesButton = document.getElementById('analyze-files-button');
 
 let currentScreenshotUrl = null;
 let currentDescription = null;
@@ -97,6 +98,70 @@ aiButton.addEventListener('click', async () => {
         isResultOpen = true; // Still show the error
     }
 });
+
+// --- New File System Analysis Function ---
+
+async function analyzeFileSystem() {
+    if (aiButton.classList.contains('loading')) return;
+
+    // Close the history modal first
+    closeHistoryModal();
+    
+    // Add small delay to ensure modal closes properly
+    setTimeout(async () => {
+        aiButton.classList.add('loading');
+        
+        // Clear previous results and show loading state
+        imageDescription.innerHTML = '<span></span><span></span><span></span>';
+        imageDescription.classList.add('loading');
+        resultContainer.classList.add('hidden');
+        isResultOpen = false;
+        isHistoricalResponse = false;
+        currentScreenshotUrl = null;
+        currentDescription = null;
+
+        try {
+            // Temporarily position file system view for screenshot
+            fileSystemView.style.position = 'fixed';
+            fileSystemView.style.top = '50px';
+            fileSystemView.style.left = '50px';
+            fileSystemView.style.zIndex = '9999';
+            
+            const canvas = await window.html2canvas(fileSystemView);
+            
+            // Hide it again
+            fileSystemView.style.position = 'absolute';
+            fileSystemView.style.top = '-9999px';
+            fileSystemView.style.left = '-9999px';
+            fileSystemView.style.zIndex = 'auto';
+            
+            currentScreenshotUrl = canvas.toDataURL('image/png');
+            
+            screenshotSnippet.src = currentScreenshotUrl;
+            resultContainer.classList.remove('hidden');
+            isResultOpen = true;
+
+            // Simulate AI analyzing the project structure
+            setTimeout(() => {
+                currentDescription = "This is the internal project file structure for the AI Agent Sandbox. The project is organized with core files including index.html (main structure), style.css (styling), script.js (AI logic), and ai-icon.png (button asset). There are placeholder directories for assets (screenshots and responses) and ai-generated content where the AI will create future components. The structure is designed for autonomous AI interaction and file management.";
+                
+                imageDescription.classList.remove('loading');
+                imageDescription.textContent = currentDescription;
+                
+                aiButton.classList.remove('loading');
+
+            }, 2000); // Simulate a 2-second AI processing time
+
+        } catch (error) {
+            console.error('Error taking screenshot of file system:', error);
+            imageDescription.classList.remove('loading');
+            imageDescription.textContent = 'Sorry, something went wrong analyzing the file system.';
+            aiButton.classList.remove('loading');
+            resultContainer.classList.remove('hidden');
+            isResultOpen = true;
+        }
+    }, 100);
+}
 
 // --- Result Container Management ---
 
@@ -267,3 +332,4 @@ aiButton.addEventListener('contextmenu', openHistoryModal);
 historyCloseButton.addEventListener('click', closeHistoryModal);
 historyOverlay.addEventListener('click', closeHistoryModal);
 historySearch.addEventListener('input', filterHistory);
+analyzeFilesButton.addEventListener('click', analyzeFileSystem);
