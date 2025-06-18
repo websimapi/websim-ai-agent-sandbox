@@ -235,6 +235,7 @@ body, html {
     cursor: pointer;
     border-radius: 6px;
     transition: background-color 0.2s;
+    position: relative;
 }
 
 .history-item:hover, .history-item.selected {
@@ -258,8 +259,30 @@ body, html {
     margin: 0;
     font-size: 14px;
     color: #555;
+    flex: 1;
     /* Truncate text */
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.delete-btn {
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.delete-btn:hover {
+    background: #cc0000;
 }

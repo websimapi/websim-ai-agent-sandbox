@@ -17,6 +17,7 @@ const noHistoryMessage = document.getElementById('no-history-message');
 let currentScreenshotUrl = null;
 let currentDescription = null;
 let isResultOpen = false;
+let isHistoricalResponse = false; // Track if current response is from history
 
 const STORAGE_KEY = 'ai-agent-history';
 
@@ -38,6 +39,7 @@ aiButton.addEventListener('click', async () => {
     imageDescription.classList.add('loading');
     resultContainer.classList.add('hidden'); // Hide for a moment to re-evaluate position
     isResultOpen = false;
+    isHistoricalResponse = false; // This will be a new response
     currentScreenshotUrl = null;
     currentDescription = null;
 
@@ -75,7 +77,8 @@ aiButton.addEventListener('click', async () => {
 function hideResultContainer() {
     if (!isResultOpen) return;
 
-    if (currentScreenshotUrl && currentDescription) {
+    // Only save to history if this is a new response (not from history)
+    if (currentScreenshotUrl && currentDescription && !isHistoricalResponse) {
         saveResponseToHistory({
             id: Date.now(),
             screenshot: currentScreenshotUrl,
@@ -85,6 +88,7 @@ function hideResultContainer() {
 
     resultContainer.classList.add('hidden');
     isResultOpen = false;
+    isHistoricalResponse = false;
     currentScreenshotUrl = null;
     currentDescription = null;
 }
@@ -117,6 +121,13 @@ function saveResponseToHistory(response) {
     const history = getHistory();
     history.unshift(response); // Add to the beginning
     localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+}
+
+function deleteResponseFromHistory(responseId) {
+    const history = getHistory();
+    const filteredHistory = history.filter(item => item.id !== responseId);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(filteredHistory));
+    renderHistoryList(); // Re-render the list
 }
 
 // --- History Modal ---
@@ -158,8 +169,21 @@ function renderHistoryList() {
             const p = document.createElement('p');
             p.textContent = item.description;
 
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.innerHTML = '×';
+            deleteBtn.title = 'Delete this response';
+            
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent triggering the li click event
+                if (confirm('Are you sure you want to delete this response?')) {
+                    deleteResponseFromHistory(item.id);
+                }
+            });
+
             li.appendChild(img);
             li.appendChild(p);
+            li.appendChild(deleteBtn);
 
             li.addEventListener('click', () => {
                 // Remove selected class from others
@@ -179,6 +203,7 @@ function renderHistoryList() {
                     resultContainer.classList.remove('hidden');
                     
                     isResultOpen = true;
+                    isHistoricalResponse = true; // Mark as historical response
                     currentScreenshotUrl = item.screenshot;
                     currentDescription = item.description;
                 }, 100); // Small delay to ensure proper rendering
