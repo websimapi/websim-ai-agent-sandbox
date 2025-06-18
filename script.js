@@ -5,6 +5,7 @@ const resultContainer = document.getElementById('ai-result-container');
 const screenshotSnippet = document.getElementById('screenshot-snippet');
 const imageDescription = document.getElementById('image-description');
 const sandbox = document.getElementById('sandbox');
+const fileSystemView = document.getElementById('file-system-view');
 
 // History Modal Elements
 const historyModal = document.getElementById('history-modal');
@@ -44,7 +45,28 @@ aiButton.addEventListener('click', async () => {
     currentDescription = null;
 
     try {
-        const canvas = await window.html2canvas(sandbox);
+        // Randomly choose between sandbox and file system analysis
+        const analyzeFileSystem = Math.random() < 0.3; // 30% chance to analyze file system
+        let canvas;
+        
+        if (analyzeFileSystem) {
+            // Temporarily position file system view for screenshot
+            fileSystemView.style.position = 'fixed';
+            fileSystemView.style.top = '50px';
+            fileSystemView.style.left = '50px';
+            fileSystemView.style.zIndex = '9999';
+            
+            canvas = await window.html2canvas(fileSystemView);
+            
+            // Hide it again
+            fileSystemView.style.position = 'absolute';
+            fileSystemView.style.top = '-9999px';
+            fileSystemView.style.left = '-9999px';
+            fileSystemView.style.zIndex = 'auto';
+        } else {
+            canvas = await window.html2canvas(sandbox);
+        }
+        
         currentScreenshotUrl = canvas.toDataURL('image/png');
         
         screenshotSnippet.src = currentScreenshotUrl;
@@ -53,7 +75,11 @@ aiButton.addEventListener('click', async () => {
 
         // Simulate AI analyzing the image and generating a description
         setTimeout(() => {
-            currentDescription = "The user interface consists of a central content area titled 'AI's Creative Space'. It contains three colored content boxes arranged horizontally. The first is light red, the second is light green, and the third is light blue, each containing a title and a paragraph of text.";
+            if (analyzeFileSystem) {
+                currentDescription = "This is the internal project file structure for the AI Agent Sandbox. The project is organized with core files including index.html (main structure), style.css (styling), script.js (AI logic), and ai-icon.png (button asset). There are placeholder directories for assets (screenshots and responses) and ai-generated content where the AI will create future components. The structure is designed for autonomous AI interaction and file management.";
+            } else {
+                currentDescription = "The user interface consists of a central content area titled 'AI's Creative Space'. It contains three colored content boxes arranged horizontally. The first is light red, the second is light green, and the third is light blue, each containing a title and a paragraph of text.";
+            }
             
             imageDescription.classList.remove('loading');
             imageDescription.textContent = currentDescription;
