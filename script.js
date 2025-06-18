@@ -94,7 +94,8 @@ function hideResultContainer() {
     isResultOpen = false;
     currentScreenshotUrl = null;
     currentDescription = null;
-    currentSandboxHTML = null;
+    // Do not clear currentSandboxHTML here, as it may be needed if a history item was viewed.
+    // currentSandboxHTML = null; 
     currentId = null; // Always reset when closing
 }
 
