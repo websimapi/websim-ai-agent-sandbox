@@ -51,19 +51,7 @@ aiButton.addEventListener('click', async () => {
         let canvas;
         
         if (analyzeFileSystem) {
-            // Temporarily position file system view for screenshot
-            fileSystemView.style.position = 'fixed';
-            fileSystemView.style.top = '50px';
-            fileSystemView.style.left = '50px';
-            fileSystemView.style.zIndex = '9999';
-            
             canvas = await window.html2canvas(fileSystemView);
-            
-            // Hide it again
-            fileSystemView.style.position = 'absolute';
-            fileSystemView.style.top = '-9999px';
-            fileSystemView.style.left = '-9999px';
-            fileSystemView.style.zIndex = 'auto';
         } else {
             canvas = await window.html2canvas(sandbox);
         }
@@ -121,19 +109,7 @@ async function analyzeFileSystem() {
         currentDescription = null;
 
         try {
-            // Temporarily position file system view for screenshot
-            fileSystemView.style.position = 'fixed';
-            fileSystemView.style.top = '50px';
-            fileSystemView.style.left = '50px';
-            fileSystemView.style.zIndex = '9999';
-            
             const canvas = await window.html2canvas(fileSystemView);
-            
-            // Hide it again
-            fileSystemView.style.position = 'absolute';
-            fileSystemView.style.top = '-9999px';
-            fileSystemView.style.left = '-9999px';
-            fileSystemView.style.zIndex = 'auto';
             
             currentScreenshotUrl = canvas.toDataURL('image/png');
             
