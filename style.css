@@ -319,62 +319,63 @@ body, html {
     position: absolute;
     top: -9999px;
     left: -9999px;
-    width: 800px;
-    background: white;
-    padding: 30px;
-    font-family: 'Courier New', monospace;
-    border: 2px solid #e0e0e0;
+    width: 700px; /* Make it a bit more compact */
+    background: #1e1e1e; /* Dark theme for IDE look */
+    color: #d4d4d4;
+    padding: 20px;
+    font-family: 'Consolas', 'Menlo', 'Courier New', monospace; /* Modern monospace fonts */
     border-radius: 8px;
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
 #file-system-header {
-    text-align: center;
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 2px solid #f0f0f0;
+    text-align: left;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
 }
 
 #file-system-header h2 {
-    color: #2c3e50;
+    color: #cccccc;
     margin: 0;
-    font-size: 24px;
+    font-size: 20px;
 }
 
 #file-system-header p {
-    color: #7f8c8d;
-    margin: 8px 0 0 0;
-    font-size: 14px;
+    color: #888888;
+    margin: 5px 0 0 0;
+    font-size: 12px;
 }
 
 .file-tree {
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.8;
 }
 
 .folder {
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
 .folder-name {
     font-weight: bold;
-    color: #3498db;
+    color: #4fc1ff; /* Brighter color for folders */
     display: block;
-    margin-bottom: 8px;
-    font-size: 16px;
+    font-size: 15px;
 }
 
 .folder-contents {
-    margin-left: 20px;
-    border-left: 2px solid #ecf0f1;
-    padding-left: 15px;
+    margin-left: 15px;
+    border-left: 1px solid #444; /* Indentation guide line */
+    padding-left: 20px;
 }
 
 .file, .file-placeholder {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px solid #f8f9fa;
+    padding: 4px 0;
+    border-bottom: none; /* Cleaner look */
 }
 
 .file:last-child, .file-placeholder:last-child {
@@ -382,23 +383,24 @@ body, html {
 }
 
 .file-name {
-    font-weight: 600;
-    color: #2c3e50;
-    min-width: 200px;
+    font-weight: normal;
+    color: #d4d4d4;
+    min-width: 180px;
 }
 
 .file-info {
-    color: #7f8c8d;
-    font-style: italic;
+    color: #6a9955; /* Greenish color for comments/info */
+    font-style: normal;
     font-size: 12px;
     text-align: right;
     flex: 1;
+    padding-left: 20px;
 }
 
 .file-placeholder .file-name {
-    color: #95a5a6;
+    color: #808080;
 }
 
 .file-placeholder .file-info {
-    color: #bdc3c7;
+    color: #666;
 }

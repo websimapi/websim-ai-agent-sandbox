@@ -109,7 +109,14 @@ async function analyzeFileSystem() {
         currentDescription = null;
 
         try {
-            const canvas = await window.html2canvas(fileSystemView);
+            // Capture the entire file system view, including scrolled content
+            const canvas = await window.html2canvas(fileSystemView, {
+                width: fileSystemView.scrollWidth,
+                height: fileSystemView.scrollHeight,
+                windowWidth: fileSystemView.scrollWidth,
+                windowHeight: fileSystemView.scrollHeight,
+                backgroundColor: '#1e1e1e' // Match the background for a clean capture
+            });
             
             currentScreenshotUrl = canvas.toDataURL('image/png');
             
