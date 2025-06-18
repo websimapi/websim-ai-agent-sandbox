@@ -167,16 +167,18 @@ function renderHistoryList() {
                 li.classList.add('selected');
 
                 // Display the selected response in the main result container
+                closeHistoryModal(); // Close modal first to avoid click event conflicts
+                
                 screenshotSnippet.src = item.screenshot;
-                imageDescription.classList.remove('loading'); // Ensure no loading state
-                imageDescription.textContent = item.description; // Set the text content
+                imageDescription.innerHTML = ''; // Clear any previous content (like loading dots)
+                imageDescription.classList.remove('loading');
+                imageDescription.textContent = item.description;
 
                 resultContainer.classList.remove('hidden');
+                
                 isResultOpen = true;
                 currentScreenshotUrl = item.screenshot;
                 currentDescription = item.description;
-
-                closeHistoryModal();
             });
 
             historyList.appendChild(li);
