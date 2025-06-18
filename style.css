@@ -70,7 +70,7 @@ body, html {
     transform: scale(1.1);
 }
 
-#ai-button.spinning {
+#ai-button.loading {
     animation: spin 1.5s linear infinite;
 }
 
@@ -113,4 +113,3 @@ body, html {
     color: #555;
     flex: 1;
 }
-
