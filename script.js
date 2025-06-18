@@ -169,16 +169,19 @@ function renderHistoryList() {
                 // Display the selected response in the main result container
                 closeHistoryModal(); // Close modal first to avoid click event conflicts
                 
-                screenshotSnippet.src = item.screenshot;
-                imageDescription.innerHTML = ''; // Clear any previous content (like loading dots)
-                imageDescription.classList.remove('loading');
-                imageDescription.textContent = item.description;
+                // Add small delay to ensure modal closes properly before showing result
+                setTimeout(() => {
+                    screenshotSnippet.src = item.screenshot;
+                    imageDescription.innerHTML = ''; // Clear any previous content (like loading dots)
+                    imageDescription.classList.remove('loading');
+                    imageDescription.textContent = item.description;
 
-                resultContainer.classList.remove('hidden');
-                
-                isResultOpen = true;
-                currentScreenshotUrl = item.screenshot;
-                currentDescription = item.description;
+                    resultContainer.classList.remove('hidden');
+                    
+                    isResultOpen = true;
+                    currentScreenshotUrl = item.screenshot;
+                    currentDescription = item.description;
+                }, 100); // Small delay to ensure proper rendering
             });
 
             historyList.appendChild(li);
